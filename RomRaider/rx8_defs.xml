@@ -89,16 +89,16 @@
                 <scaling units="RPM" expression="x" to_byte="x" format="0" />
             </table>
         </table>
-		<table name="Table 3D - UNKNOWN_68c4c" category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="13" sizey="3">
-            <scaling expression="(x * 0.000030517578) + 0" to_byte="(x - 0.0) / 3.0517578e-05" format="0.0000" />
-            <table name="Value" type="X Axis" storagetype="float" endian="big">
-                <scaling expression="x" to_byte="x"  format="0.00"/>
+		<table name="Open Loop DSC Related Enrichment - DSC Mode 0" category="Fuel Injection - Open Loop" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="3">
+            <scaling expression="(x * 0.000030517578) + 0" to_byte="(x - 0.0) / 3.0517578e-05" format="0.00" />
+            <table name="Engine Speed" type="X Axis" storagetype="float" endian="big">
+                <scaling units="RPM" expression="x" to_byte="x"  format="0"/>
             </table>
             <table name="Value" type="Y Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" format="0.00"/>
             </table>
         </table>
-		<table name="Fuel Injection - DSC Related Enrichment" category="Fuel Injection - Open Loop" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="3">
+		<table name="Open Loop DSC Related Enrichment - Low Coolant Temp" category="Fuel Injection - Open Loop" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="3">
             <scaling expression="(x * 0.000030517578) - 1" to_byte="(x +1) / 3.0517578e-05" format="0.00" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" format="0"/>
@@ -116,7 +116,7 @@
                 <scaling expression="x" to_byte="x" format="0"/>
             </table>
         </table>
-		<table name="Table FLOAT 3D - UNKNOWN_68c38" category="Unknown 3D" type="3D" storagetype="uint8" endian="big" expression="x" to_byte="x" sizex="3" sizey="12">
+		<table name="DSC Mode Selector" category="Unknown 3D" type="3D" storagetype="uint8" endian="big" expression="x" to_byte="x" sizex="3" sizey="12">
             <scaling expression="(x * 1) + 0" to_byte="(x - 0.0) / 1.0" format="0" />
             <table name="Value" type="X Axis" storagetype="float" endian="big"  >
                 <scaling expression="x" to_byte="x" format="0.00" />
@@ -135,7 +135,7 @@
             </table>
         </table>
 		<table name="Table Fueling - In Gear Off Throttle - Unknown" category="Fuel Injection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="8" sizey="9">
-            <scaling expression="(x*0.000099999997)-1" to_byte="(x + 1) / 0.000099999997" format="0.000" />
+            <scaling expression="(1-((x*0.000099999997) - 1.0))" to_byte="(((1-(x + 1.0)) / 0.000099999997)" format="0.000" />
             <table name="Coolant Temperature" units="degC" type="X Axis" storagetype="float" endian="big"  >
                 <scaling expression="x" to_byte="x" format="0" />
             </table>
@@ -144,7 +144,7 @@
             </table>
         </table>
 		<table name="Table Fueling - In Neutral Off Throttle - Unknown" category="Fuel Injection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="8" sizey="9">
-            <scaling expression="(x*0.000099999997)-1" to_byte="(x + 1) / 0.000099999997" format="0.000" />
+            <scaling expression="(1-((x*0.000099999997) - 1.0))" to_byte="(((1-(x + 1.0)) / 0.000099999997)" format="0.000" />
             <table name="Coolant Temperature" units="degC" type="X Axis" storagetype="float" endian="big"  >
                 <scaling expression="x" to_byte="x" format="0" />
             </table>
@@ -153,7 +153,7 @@
             </table>
         </table>
 		<table name="Table Fueling - On Throttle - Unknown" category="Fuel Injection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="8" sizey="9">
-            <scaling expression="(x*0.000099999997)-1" to_byte="(x + 1) / 0.000099999997" format="0.000" />
+            <scaling expression="(1-((x*0.000099999997) - 1.0))" to_byte="(((1-(x + 1.0)) / 0.000099999997)" format="0.000" />
             <table name="Coolant Temperature" units="degC" type="X Axis" storagetype="float" endian="big"  >
                 <scaling expression="x" to_byte="x" format="0" />
             </table>
@@ -188,10 +188,19 @@
                 <scaling units="RPM" expression="x" to_byte="x" format="0" />
             </table>
         </table>
-		<table name="Table 3D - UNKNOWN_68c84" category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="3">
-            <scaling expression="(x*0.000030517578) - 1" to_byte="(x + 1) / 0.000030517578" format="0.0000" />
+		<table name="Closed Loop Fueling Base 2" category="Fuel Injection - Closed Loop" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="16">
+            <scaling expression="(1-((x*0.000099999997) - 1.0))" to_byte="(((1-(x + 1.0)) / 0.000099999997)" format="0.0000" />
+            <table name="Value" type="X Axis" storagetype="float" endian="big">
+                <scaling expression="x" to_byte="x" />
+            </table>
+            <table name="Value" type="Y Axis" storagetype="float" endian="big">
+                <scaling expression="x" to_byte="x" />
+            </table>
+        </table>
+		<table name="Open Loop DSC Related Enrichment - Normal Coolant Temp" category="Fuel Injection - Open Loop" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="3">
+            <scaling expression="(x*0.000030517578) - 1" to_byte="(x + 1) / 0.000030517578" format="0.00" />
             <table name="Engine Speed"  type="X Axis" storagetype="float" endian="big"  >
-                <scaling units="RPM" expression="x" to_byte="x" format="0.00" />
+                <scaling units="RPM" expression="x" to_byte="x" format="0" />
             </table>
             <table name="Engine Load" type="Y Axis" storagetype="float" endian="big">
                 <scaling units="g/rev" expression="x" to_byte="x" format="0.000" />
@@ -1209,11 +1218,11 @@
             <scaling expression="(x * 0.01 ) + 0" to_byte="(x - 0) / 0.01" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Table 2D - 156 " category="Unknown 2D" type="2D" storagetype="uint8" endian="big" sizey="9">
+        <table name="Table 2D - 156 " category="Misfire Detection" type="2D" storagetype="uint8" endian="big" sizey="9">
             <scaling expression="(x * 0.007812 ) + 0" to_byte="(x - 0) / 0.007812" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Table 2D - 157 " category="Unknown 2D" type="2D" storagetype="uint8" endian="big" sizey="18">
+        <table name="Table 2D - 157 " category="Misfire Detection" type="2D" storagetype="uint8" endian="big" sizey="18">
             <scaling expression="(x * 0.007812 ) + 0" to_byte="(x - 0) / 0.007812" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
@@ -1289,22 +1298,24 @@
             <scaling expression="(x * 0.007812 ) + 0" to_byte="(x - 0) / 0.007812" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Table 2D - 174 " category="Fuel Injection" type="2D" storagetype="uint8" endian="big" sizey="3">
-            <scaling expression="(x * 0.007812 ) + 0" to_byte="(x - 0) / 0.007812" format="0.00" />
-            <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" category="Fuel Injection - Cranking" type="2D" storagetype="uint8" endian="big" sizey="3">
+            <scaling units="mult" expression="(x * 0.007812 ) + 0" to_byte="(x - 0) / 0.007812" format="0.00" />
+            <table name="Throttle Plate Position" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x">
+				<scaling units="%"/>
+			</table>
         </table>
         <table name="Table 2D - 175 " category="Fuel Injection" type="2D" storagetype="uint16" endian="big" sizey="12">
             <scaling expression="(x * 0.005 ) + 0" to_byte="(x - 0) / 0.005" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Primary Fuel Injector Cranking Pulse Width" category="Fuel Injection" type="2D" storagetype="uint16" endian="big" sizey="13">
+        <table name="Primary Fuel Injector Cranking Pulse Width" category="Fuel Injection - Cranking" type="2D" storagetype="uint16" endian="big" sizey="13">
             <scaling units="ms" expression="(x * 0.005 ) + 0" to_byte="(x - 0) / 0.005" format="0.00" />
             <table name="Coolant Temperature" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x">
 				<scaling units="degC"/>
 			</table>
         </table>
-		<table name="Primary Fuel Injector Cranking Pulse Decay Time" category="Fuel Injection" type="2D" storagetype="uint8" endian="big" sizey="9">
-            <scaling units="counts" expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
+		<table name="Primary Fuel Injector Cranking Pulse Decay Time" category="Fuel Injection - Cranking" type="2D" storagetype="uint8" endian="big" sizey="9">
+            <scaling units="counts" expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0" />
             <table name="Coolant Temperature" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x">
 				<scaling units="degC"/>
 			</table>
@@ -1856,11 +1867,11 @@
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
         <table name="Table 2D - 302" category="Fuel Injection" type="2D" storagetype="uint8" endian="big" sizey="7">
-            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
+            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Table 2D - 303 Check DataType" category="Unknown 2D" type="2D" storagetype="uint8" endian="big" sizey="7">
-            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
+        <table name="Table 2D - 303" category="Fuel Injection" type="2D" storagetype="uint8" endian="big" sizey="7">
+            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
         <table name="Table 2D - 304 Check DataType" category="Unknown 2D" type="2D" storagetype="uint8" endian="big" sizey="15">
@@ -1975,15 +1986,15 @@
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Table 2D - 331" category="Fuel Injection" type="2D" storagetype="uint16" endian="big" sizey="5">
-            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
-            <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
+        <table name="Table 2D - 331" category="Fuel Injection - Cranking" type="2D" storagetype="uint16" endian="big" sizey="5">
+            <scaling expression="(x/16)" to_byte="(x*16)" format="0" />
+            <table name="Counter Value" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
         <table name="Table 2D - ESS Learn Related" category="Devel Stuff 1" type="2D" storagetype="uint16" endian="big" sizey="17">
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Table 2D - 333 Check DataType" category="Devel Stuff 1" type="2D" storagetype="float" endian="big" sizey="17">
+        <table name="Table 2D - 333 Check DataType" category="Misfire Detection" type="2D" storagetype="float" endian="big" sizey="17">
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
@@ -2037,8 +2048,8 @@
 				<scaling units="degc"/>
 			</table>
         </table>
-        <table name="Table 2D - 346" category="Fuel Injection" type="2D" storagetype="uint8" endian="big" sizey="3">
-            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
+        <table name="Table 2D - 346" category="Fuel Injection - Cranking" type="2D" storagetype="uint8" endian="big" sizey="3">
+            <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
         <table name="Table 2D - 347 Check DataType" category="Fuel Injection" type="2D" storagetype="uint8" endian="big" sizey="9">
@@ -2186,11 +2197,11 @@
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Load Limit A" category="Limiters" type="2D" storagetype="float" endian="big" sizey="12">
+        <table name="Load Limit A" category="Misfire Detection" type="2D" storagetype="float" endian="big" sizey="12">
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
-        <table name="Load Limit B" category="Limiters" type="2D" storagetype="float" endian="big" sizey="12">
+        <table name="Load Limit B" category="Misfire Detection" type="2D" storagetype="float" endian="big" sizey="12">
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
             <table name="Unknown" type="Y Axis" storagetype="float" endian="big" expression="x" to_byte="x" />
         </table>
@@ -2557,15 +2568,6 @@
                 <scaling expression="x" to_byte="x" />
             </table>
         </table>
-        <table name="Rear O2 Correction Unknown" category="Fuel Injection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="13" sizey="7">
-            <scaling expression="(x * 0.0001 ) + -1" to_byte="(x - -1) / 0.0001" format="0.000" />
-            <table name="Mass Air Flow" type="X Axis" storagetype="float" endian="big">
-                <scaling units="g/sec" expression="x" to_byte="x" />
-            </table>
-            <table name="Engine Speed" type="Y Axis" storagetype="float" endian="big">
-                <scaling units="RPM" expression="x" to_byte="x" />
-            </table>
-        </table>
         <table name="Open Loop Target - Throttle Tip In" category="Fuel Injection - Open Loop" type="3D" storagetype="uint8" endian="big" expression="x" to_byte="x" sizex="12" sizey="8">
             <scaling units="Lambda" expression="1-(x * 0.003906)" to_byte="(1 - x) / 0.003906" format="0.000" />>
             <table name="Engine Speed" type="X Axis" storagetype="float" endian="big">
@@ -2755,7 +2757,7 @@
                 <scaling units="%" expression="x" to_byte="x" />
             </table>
         </table>
-        <table name="Table 3D - 54 " category="Devel Stuff 1" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="17">
+        <table name="Table 3D - 54 " category="Misfire Detection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="17">
             <scaling expression="(x * 0.003906 ) + 0" to_byte="(x - 0) / 0.003906" format="0.00" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" />
@@ -2764,7 +2766,7 @@
                 <scaling expression="x" to_byte="x" />
             </table>
         </table>
-        <table name="Table 3D - 55 " category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="17">
+        <table name="Table 3D - 55 " category="Misfire Detection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="17">
             <scaling expression="(x * 0.003906 ) + 0" to_byte="(x - 0) / 0.003906" format="0.00" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" />
@@ -2772,25 +2774,7 @@
             <table name="Value" type="Y Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" />
             </table>
-        </table>
-		<table name="Table 3D - Unknown CL1" category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="16">
-            <scaling expression="(1-((x*0.000099999997) - 1.0))" to_byte="(((1-(x + 1.0)) / 0.000099999997)" format="0.0000" />
-            <table name="Value" type="X Axis" storagetype="float" endian="big">
-                <scaling expression="x" to_byte="x" />
-            </table>
-            <table name="Value" type="Y Axis" storagetype="float" endian="big">
-                <scaling expression="x" to_byte="x" />
-            </table>
-        </table>
-		<table name="Table 3D - Unknown CL2" category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="12" sizey="16">
-            <scaling expression="(x * 0.000099999997) -1 " to_byte="(x + 1) / 0.000099999997" format="0.0000" />
-            <table name="Value" type="X Axis" storagetype="float" endian="big">
-                <scaling expression="x" to_byte="x" />
-            </table>
-            <table name="Value" type="Y Axis" storagetype="float" endian="big">
-                <scaling expression="x" to_byte="x" />
-            </table>
-        </table>
+        </table>		
         <table name="Table 3D - 56 " category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="17" sizey="3">
             <scaling expression="(x * 3.1E-05 ) + -1" to_byte="(x - -1) / 3.1E-05" format="0.00" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
@@ -3142,6 +3126,24 @@
                 <scaling expression="x" to_byte="x" />
             </table>
         </table>
+		<table name="Rear O2 - Something 1" category="Fuel Injection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="13" sizey="7">
+            <scaling expression="(x * 0.000099999997 ) - 1" to_byte="(x + 1) / 0.000099999997" format="0.000" />
+            <table name="Engine Speed" type="X Axis" storagetype="float" endian="big">
+                <scaling units="RPM" expression="x" to_byte="x" />
+            </table>
+            <table name="Mass Air Flow" type="Y Axis" storagetype="float" endian="big">
+                <scaling units="g/sec" expression="x" to_byte="x" />
+            </table>
+        </table>
+		<table name="Rear O2 - Something 2" category="Fuel Injection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="13" sizey="7">
+            <scaling expression="(x * 0.000099999997 ) - 1" to_byte="(x + 1) / 0.000099999997" format="0.000" />
+            <table name="Engine Speed" type="X Axis" storagetype="float" endian="big">
+                <scaling units="RPM" expression="x" to_byte="x" />
+            </table>
+            <table name="Mass Air Flow" type="Y Axis" storagetype="float" endian="big">
+                <scaling units="g/sec" expression="x" to_byte="x" />
+            </table>
+        </table>
         <table name="Table 3D - 95 " category="Unknown 3D" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="7" sizey="4">
             <scaling expression="(x * 0.01 ) + 0" to_byte="(x - 0) / 0.01" format="0.00" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
@@ -3449,7 +3451,7 @@
             </table>
         </table>
         <table name="Ignition Dwell Time " category="Ignition" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="9" sizey="9">
-            <scaling units="ms" expression="(x * 1 )/1000" to_byte="x * 1000" format="0.000" />
+            <scaling units="ms" expression="x*4/ 1000" to_byte="x/4 * 1000" format="0.000" />
             <table name="Engine Speed" type="X Axis" storagetype="float" endian="big">
                 <scaling units="RPM" expression="x" to_byte="x" />
             </table>
@@ -5189,7 +5191,7 @@
         <table name="Table 2D - 173 " storageaddress="0x0782C4">
             <table type="Y Axis" storageaddress="0x0782C0" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x0782D4">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x0782D4">
             <table type="Y Axis" storageaddress="0x0782C8" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x078318">
@@ -5576,7 +5578,7 @@
         <table name="Table 2D - 302" storageaddress="0x0702CC">
             <table type="Y Axis" storageaddress="0x0702B0" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x0702F0">
+        <table name="Table 2D - 303" storageaddress="0x0702F0">
             <table type="Y Axis" storageaddress="0x0702D4" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x070380">
@@ -6007,7 +6009,7 @@
             <table type="X Axis" storageaddress="0x0711B4" />
             <table type="Y Axis" storageaddress="0x0711E8" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x07130C">
+        <table name="Rear O2 - Something 2" storageaddress="0x07130C">
             <table type="X Axis" storageaddress="0x0712BC" />
             <table type="Y Axis" storageaddress="0x0712F0" />
         </table>
@@ -7198,7 +7200,7 @@
         <table name="Table 2D - 173 " storageaddress="0x077088">
             <table type="Y Axis" storageaddress="0x077084" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x077098">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x077098">
             <table type="Y Axis" storageaddress="0x07708C" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x0770DC">
@@ -7565,7 +7567,7 @@
 		<table name="Idle Target Minimum - Engine Restart" storageaddress="0x6e5dc">
             <table type="Y Axis" storageaddress="0x6e5d0" />
         </table>
-		<table name="Table 2D - 303 Check DataType" storageaddress="0x06FDF8">
+		<table name="Table 2D - 303" storageaddress="0x06FDF8">
             <table type="Y Axis" storageaddress="0x06FDDC" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06FE88">
@@ -7869,7 +7871,11 @@
             <table type="X Axis" storageaddress="0x70AFC" />
             <table type="Y Axis" storageaddress="0x70ACC" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x070D0C">
+        <table name="Rear O2 - Something 1" storageaddress="0x70e14">
+            <table type="Y Axis" storageaddress="0x70df8" />
+            <table type="X Axis" storageaddress="0x70dc4" />
+        </table>
+		<table name="Rear O2 - Something 2" storageaddress="0x070D0C">
             <table type="X Axis" storageaddress="0x070CBC" />
             <table type="Y Axis" storageaddress="0x070CF0" />
         </table>
@@ -7997,7 +8003,7 @@
             <table type="X Axis" storageaddress="0x075D14" />
             <table type="Y Axis" storageaddress="0x075D5C" />
         </table>
-		<table name="Table FLOAT 3D - UNKNOWN_68c38" storageaddress="0x075570">
+		<table name="DSC Mode Selector" storageaddress="0x075570">
             <table type="X Axis" storageaddress="0x075534" />
             <table type="Y Axis" storageaddress="0x075540" />
         </table>
@@ -8078,13 +8084,9 @@
             <table type="X Axis" storageaddress="0x078A84" />
             <table type="Y Axis" storageaddress="0x078A9C" />
         </table>
-        <table name="Table 3D - Unknown CL1" storageaddress="0x07094c">
+        <table name="Closed Loop Fueling Base 2" storageaddress="0x07094c">
             <table type="X Axis" storageaddress="0x708dc" />
             <table type="Y Axis" storageaddress="0x07090c" />
-        </table>
-		<table name="Table 3D - Unknown CL2" storageaddress="0x070b3c">
-            <table type="X Axis" storageaddress="0x070acc" />
-            <table type="Y Axis" storageaddress="0x70afc" />
         </table>
 		<table name="Table 3D - 80 " storageaddress="0x078B3C">
             <table type="X Axis" storageaddress="0x078B0C" />
@@ -8174,10 +8176,6 @@
             <table type="X Axis" storageaddress="0x06D700" />
             <table type="Y Axis" storageaddress="0x06D718" />
         </table>
-		<table name="Table Fueling - UNKNOWN_681bc" storageaddress="0x070b3c">
-            <table type="X Axis" storageaddress="0x070acc" />
-            <table type="Y Axis" storageaddress="0x070afc" />
-        </table>
         <table name="Ignition Leading - Minimum Advance" storageaddress="0x06E018">
             <table type="X Axis" storageaddress="0x06DFFC" />
             <table type="Y Axis" storageaddress="0x06E00C" />
@@ -8242,15 +8240,15 @@
 			<table type="X Axis" storageaddress="0x076054" />
             <table type="Y Axis" storageaddress="0x076074" />
 		</table>
-		<table name="Table 3D - UNKNOWN_68c4c" storageaddress="0x755d0">
+		<table name="Open Loop DSC Related Enrichment - DSC Mode 0" storageaddress="0x755d0">
 			<table type="X Axis" storageaddress="0x075594" />
             <table type="Y Axis" storageaddress="0x0755c4" />
 		</table>
-		<table name="Fuel Injection - DSC Related Enrichment" storageaddress="0x75654">
+		<table name="Open Loop DSC Related Enrichment - Low Coolant Temp" storageaddress="0x75654">
 			<table type="X Axis" storageaddress="0x075618" />
             <table type="Y Axis" storageaddress="0x075648" />
 		</table>
-		<table name="Table 3D - UNKNOWN_68c84" storageaddress="0x756d8">
+		<table name="Open Loop DSC Related Enrichment - Normal Coolant Temp" storageaddress="0x756d8">
 			<table type="X Axis" storageaddress="0x07569c" />
             <table type="Y Axis" storageaddress="0x0756cc" />
 		</table>
@@ -9107,7 +9105,7 @@
             <table type="Y Axis" storageaddress="0x074DE8" />
         </table>
         <table name="Table 2D - 157 " storageaddress="0x075220">
-            <table type="Y Axis" storageaddress="0x0751DC" />
+            <table type="Y Axis" storageaddress="0x0751D8" />
         </table>
         <table name="Rotor 1 Ignition Dwell" storageaddress="0x07544C">
             <table type="Y Axis" storageaddress="0x075418" />
@@ -9157,7 +9155,7 @@
         <table name="Table 2D - 173 " storageaddress="0x077088">
             <table type="Y Axis" storageaddress="0x077084" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x077098">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x077098">
             <table type="Y Axis" storageaddress="0x07708C" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x0770DC">
@@ -9518,7 +9516,7 @@
         <table name="Table 2D - 302" storageaddress="0x06FDD4">
             <table type="Y Axis" storageaddress="0x06FDB8" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06FDF8">
+        <table name="Table 2D - 303" storageaddress="0x06FDF8">
             <table type="Y Axis" storageaddress="0x06FDDC" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06FE88">
@@ -9828,7 +9826,7 @@
             <table type="X Axis" storageaddress="0x070734" />
             <table type="Y Axis" storageaddress="0x070754" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x070D0C">
+        <table name="Rear O2 - Something 2" storageaddress="0x070D0C">
             <table type="X Axis" storageaddress="0x070CBC" />
             <table type="Y Axis" storageaddress="0x070CF0" />
         </table>
@@ -9936,7 +9934,7 @@
             <table type="X Axis" storageaddress="0x075D14" />
             <table type="Y Axis" storageaddress="0x075D5C" />
         </table>
-		<table name="Table FLOAT 3D - UNKNOWN_68c38" storageaddress="0x075570">
+		<table name="DSC Mode Selector" storageaddress="0x075570">
             <table type="X Axis" storageaddress="0x075534" />
             <table type="Y Axis" storageaddress="0x075540" />
         </table>
@@ -10165,15 +10163,15 @@
 			<table type="X Axis" storageaddress="0x076054" />
             <table type="Y Axis" storageaddress="0x076074" />
 		</table>
-		<table name="Table 3D - UNKNOWN_68c4c" storageaddress="0x755d0">
+		<table name="Open Loop DSC Related Enrichment - DSC Mode 0" storageaddress="0x755d0">
 			<table type="X Axis" storageaddress="0x075594" />
             <table type="Y Axis" storageaddress="0x0755c4" />
 		</table>
-		<table name="Fuel Injection - DSC Related Enrichment" storageaddress="0x75654">
+		<table name="Open Loop DSC Related Enrichment - Low Coolant Temp" storageaddress="0x75654">
 			<table type="X Axis" storageaddress="0x075618" />
             <table type="Y Axis" storageaddress="0x075648" />
 		</table>
-		<table name="Table 3D - UNKNOWN_68c84" storageaddress="0x756d8">
+		<table name="Open Loop DSC Related Enrichment - Normal Coolant Temp" storageaddress="0x756d8">
 			<table type="X Axis" storageaddress="0x07569c" />
             <table type="Y Axis" storageaddress="0x0756cc" />
 		</table>
@@ -11749,7 +11747,7 @@
             <table type="X Axis" storageaddress="0x07065C" />
             <table type="Y Axis" storageaddress="0x070690" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x0709C4">
+        <table name="Rear O2 - Something 2" storageaddress="0x0709C4">
             <table type="X Axis" storageaddress="0x070974" />
             <table type="Y Axis" storageaddress="0x0709A8" />
         </table>
@@ -12939,7 +12937,7 @@
         <table name="Table 2D - 173 " storageaddress="0x0782C4">
             <table type="Y Axis" storageaddress="0x0782C0" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x0782D4">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x0782D4">
             <table type="Y Axis" storageaddress="0x0782C8" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x078318">
@@ -13326,7 +13324,7 @@
         <table name="Table 2D - 302" storageaddress="0x0702CC">
             <table type="Y Axis" storageaddress="0x0702B0" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x0702F0">
+        <table name="Table 2D - 303" storageaddress="0x0702F0">
             <table type="Y Axis" storageaddress="0x0702D4" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x070380">
@@ -13757,7 +13755,7 @@
             <table type="X Axis" storageaddress="0x0711B4" />
             <table type="Y Axis" storageaddress="0x0711E8" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x07130C">
+        <table name="Rear O2 - Something 2" storageaddress="0x07130C">
             <table type="X Axis" storageaddress="0x0712BC" />
             <table type="Y Axis" storageaddress="0x0712F0" />
         </table>
@@ -14983,7 +14981,7 @@
         <table name="Table 2D - 173 " storageaddress="0x076BEC">
             <table type="Y Axis" storageaddress="0x076BE8" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x076BFC">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x076BFC">
             <table type="Y Axis" storageaddress="0x076BF0" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x076C40">
@@ -15358,7 +15356,7 @@
         <table name="Table 2D - 302" storageaddress="0x06F33C">
             <table type="Y Axis" storageaddress="0x06F320" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06F360">
+        <table name="Table 2D - 303" storageaddress="0x06F360">
             <table type="Y Axis" storageaddress="0x06F344" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06F3F0">
@@ -15682,7 +15680,7 @@
             <table type="X Axis" storageaddress="0x070224" />
             <table type="Y Axis" storageaddress="0x070258" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x07037C">
+        <table name="Rear O2 - Something 2" storageaddress="0x07037C">
             <table type="X Axis" storageaddress="0x07032C" />
             <table type="Y Axis" storageaddress="0x070360" />
         </table>
@@ -17404,7 +17402,7 @@
             <table type="X Axis" storageaddress="0x070C5C" />
             <table type="Y Axis" storageaddress="0x070C90" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x070FC4">
+        <table name="Rear O2 - Something 2" storageaddress="0x070FC4">
             <table type="X Axis" storageaddress="0x070F74" />
             <table type="Y Axis" storageaddress="0x070FA8" />
         </table>
@@ -18384,7 +18382,7 @@
             <table type="Y Axis" storageaddress="0x074DE8" />
         </table>
         <table name="Table 2D - 157 " storageaddress="0x075220">
-            <table type="Y Axis" storageaddress="0x0751DC" />
+            <table type="Y Axis" storageaddress="0x0751D8" />
         </table>
         <table name="Rotor 1 Ignition Dwell" storageaddress="0x07544C">
             <table type="Y Axis" storageaddress="0x075418" />
@@ -18434,7 +18432,7 @@
         <table name="Table 2D - 173 " storageaddress="0x077088">
             <table type="Y Axis" storageaddress="0x077084" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x077098">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x077098">
             <table type="Y Axis" storageaddress="0x07708C" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x0770DC">
@@ -18786,7 +18784,7 @@
         <table name="Table 2D - 302" storageaddress="0x06FDD4">
             <table type="Y Axis" storageaddress="0x06FDB8" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06FDF8">
+        <table name="Table 2D - 303" storageaddress="0x06FDF8">
             <table type="Y Axis" storageaddress="0x06FDDC" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06FE88">
@@ -19088,7 +19086,7 @@
             <table type="X Axis" storageaddress="0x070734" />
             <table type="Y Axis" storageaddress="0x070754" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x070D0C">
+        <table name="Rear O2 - Something 2" storageaddress="0x070D0C">
             <table type="X Axis" storageaddress="0x070CBC" />
             <table type="Y Axis" storageaddress="0x070CF0" />
         </table>
@@ -20143,7 +20141,7 @@
             <table type="Y Axis" storageaddress="0x074DE8" />
         </table>
         <table name="Table 2D - 157 " storageaddress="0x075220">
-            <table type="Y Axis" storageaddress="0x0751DC" />
+            <table type="Y Axis" storageaddress="0x0751D8" />
         </table>
         <table name="Rotor 1 Ignition Dwell" storageaddress="0x07544C">
             <table type="Y Axis" storageaddress="0x075418" />
@@ -20193,7 +20191,7 @@
         <table name="Table 2D - 173 " storageaddress="0x077088">
             <table type="Y Axis" storageaddress="0x077084" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x077098">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x077098">
             <table type="Y Axis" storageaddress="0x07708C" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x0770DC">
@@ -20545,7 +20543,7 @@
         <table name="Table 2D - 302" storageaddress="0x06FDD4">
             <table type="Y Axis" storageaddress="0x06FDB8" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06FDF8">
+        <table name="Table 2D - 303" storageaddress="0x06FDF8">
             <table type="Y Axis" storageaddress="0x06FDDC" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06FE88">
@@ -20857,7 +20855,7 @@
             <table type="X Axis" storageaddress="0x070734" />
             <table type="Y Axis" storageaddress="0x070754" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x070D0C">
+        <table name="Rear O2 - Something 2" storageaddress="0x070D0C">
             <table type="X Axis" storageaddress="0x070CBC" />
             <table type="Y Axis" storageaddress="0x070CF0" />
         </table>
@@ -21959,7 +21957,7 @@
         <table name="Table 2D - 173 " storageaddress="0x000776C0">
             <table type="Y Axis" storageaddress="0x000776BC" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x000776D0">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x000776D0">
             <table type="Y Axis" storageaddress="0x000776C4" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x00077714">
@@ -22321,7 +22319,7 @@
         <table name="Table 2D - 302" storageaddress="0x0007040C">
             <table type="Y Axis" storageaddress="0x000703F0" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x00070430">
+        <table name="Table 2D - 303" storageaddress="0x00070430">
             <table type="Y Axis" storageaddress="0x00070414" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x000704C0">
@@ -22632,7 +22630,7 @@
             <table type="X Axis" storageaddress="0x00070D6C" />
             <table type="Y Axis" storageaddress="0x00070D8C" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x00071344">
+        <table name="Rear O2 - Something 2" storageaddress="0x00071344">
             <table type="X Axis" storageaddress="0x000712F4" />
             <table type="Y Axis" storageaddress="0x00071328" />
         </table>
@@ -22740,7 +22738,7 @@
             <table type="X Axis" storageaddress="0x0007634C" />
             <table type="Y Axis" storageaddress="0x00076394" />
         </table>
-		<table name="Table FLOAT 3D - UNKNOWN_68c38" storageaddress="0x00075BA8">
+		<table name="DSC Mode Selector" storageaddress="0x00075BA8">
             <table type="X Axis" storageaddress="0x00075B6C" />
             <table type="Y Axis" storageaddress="0x00075B78" />
         </table>
@@ -22973,15 +22971,15 @@
 			<table type="X Axis" storageaddress="0x0007668C" />
             <table type="Y Axis" storageaddress="0x000766AC" />
 		</table>
-		<table name="Table 3D - UNKNOWN_68c4c" storageaddress="0x00075C08">
+		<table name="Open Loop DSC Related Enrichment - DSC Mode 0" storageaddress="0x00075C08">
 			<table type="X Axis" storageaddress="0x00075BCC" />
             <table type="Y Axis" storageaddress="0x00075BFC" />
 		</table>
-		<table name="Fuel Injection - DSC Related Enrichment" storageaddress="0x00075C8C">
+		<table name="Open Loop DSC Related Enrichment - Low Coolant Temp" storageaddress="0x00075C8C">
 			<table type="X Axis" storageaddress="0x00075C50" />
             <table type="Y Axis" storageaddress="0x00075C80" />
 		</table>
-		<table name="Table 3D - UNKNOWN_68c84" storageaddress="0x00075D10">
+		<table name="Open Loop DSC Related Enrichment - Normal Coolant Temp" storageaddress="0x00075D10">
 			<table type="X Axis" storageaddress="0x00075CD4" />
             <table type="Y Axis" storageaddress="0x00075D04" />
 		</table>
@@ -23793,7 +23791,7 @@
         <table name="Table 2D - 173 " storageaddress="0x076BEC">
             <table type="Y Axis" storageaddress="0x076BE8" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x076BFC">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x076BFC">
             <table type="Y Axis" storageaddress="0x076BF0" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x076C40">
@@ -24168,7 +24166,7 @@
         <table name="Table 2D - 302" storageaddress="0x06F33C">
             <table type="Y Axis" storageaddress="0x06F320" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06F360">
+        <table name="Table 2D - 303" storageaddress="0x06F360">
             <table type="Y Axis" storageaddress="0x06F344" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06F3F0">
@@ -24492,7 +24490,7 @@
             <table type="X Axis" storageaddress="0x070224" />
             <table type="Y Axis" storageaddress="0x070258" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x07037C">
+        <table name="Rear O2 - Something 2" storageaddress="0x07037C">
             <table type="X Axis" storageaddress="0x07032C" />
             <table type="Y Axis" storageaddress="0x070360" />
         </table>
@@ -25641,7 +25639,7 @@
         <table name="Table 2D - 173 " storageaddress="0x076BEC">
             <table type="Y Axis" storageaddress="0x076BE8" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x076BFC">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x076BFC">
             <table type="Y Axis" storageaddress="0x076BF0" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x076C40">
@@ -26016,7 +26014,7 @@
         <table name="Table 2D - 302" storageaddress="0x06F33C">
             <table type="Y Axis" storageaddress="0x06F320" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06F360">
+        <table name="Table 2D - 303" storageaddress="0x06F360">
             <table type="Y Axis" storageaddress="0x06F344" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06F3F0">
@@ -26340,7 +26338,7 @@
             <table type="X Axis" storageaddress="0x070224" />
             <table type="Y Axis" storageaddress="0x070258" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x07037C">
+        <table name="Rear O2 - Something 2" storageaddress="0x07037C">
             <table type="X Axis" storageaddress="0x07032C" />
             <table type="Y Axis" storageaddress="0x070360" />
         </table>
@@ -28233,7 +28231,7 @@
             <table type="X Axis" storageaddress="0x07065C" />
             <table type="Y Axis" storageaddress="0x070690" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x0709C4">
+        <table name="Rear O2 - Something 2" storageaddress="0x0709C4">
             <table type="X Axis" storageaddress="0x070974" />
             <table type="Y Axis" storageaddress="0x0709A8" />
         </table>
@@ -29587,7 +29585,7 @@
         <table name="Table 2D - 173 " storageaddress="0x076BEC">
             <table type="Y Axis" storageaddress="0x076BE8" />
         </table>
-        <table name="Table 2D - 174 " storageaddress="0x076BFC">
+        <table name="Cranking Injector Pulsewidth - Deflood Mode Derate" storageaddress="0x076BFC">
             <table type="Y Axis" storageaddress="0x076BF0" />
         </table>
         <table name="Table 2D - 175 " storageaddress="0x076C40">
@@ -29962,7 +29960,7 @@
         <table name="Table 2D - 302" storageaddress="0x06F33C">
             <table type="Y Axis" storageaddress="0x06F320" />
         </table>
-        <table name="Table 2D - 303 Check DataType" storageaddress="0x06F360">
+        <table name="Table 2D - 303" storageaddress="0x06F360">
             <table type="Y Axis" storageaddress="0x06F344" />
         </table>
         <table name="Table 2D - 304 Check DataType" storageaddress="0x06F3F0">
@@ -30286,7 +30284,7 @@
             <table type="X Axis" storageaddress="0x070224" />
             <table type="Y Axis" storageaddress="0x070258" />
         </table>
-        <table name="Rear O2 Correction Unknown" storageaddress="0x07037C">
+        <table name="Rear O2 - Something 2" storageaddress="0x07037C">
             <table type="X Axis" storageaddress="0x07032C" />
             <table type="Y Axis" storageaddress="0x070360" />
         </table>
