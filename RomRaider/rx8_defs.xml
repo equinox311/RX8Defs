@@ -107,7 +107,7 @@
                 <scaling expression="x" to_byte="x" format="0.00"/>
             </table>
         </table>
-		<table name="Table 3D - UNKNOWN_69d18" category="Devel Stuff 1" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="17">
+		<table name="Table 3D - UNKNOWN_69d18" category="Misfire Detection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="17">
             <scaling expression="x * 0.001953125" to_byte="x/0.001953125" format="0.000" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" format="0.000" />
@@ -3441,7 +3441,7 @@
                 <scaling expression="x" to_byte="x" />
             </table>
         </table>
-        <table name="Table 3D - 127 " category="Devel Stuff 1" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="8">
+        <table name="Table 3D - 127 " category="Misfire Detection" type="3D" storagetype="uint16" endian="big" expression="x" to_byte="x" sizex="10" sizey="8">
             <scaling expression="(x * 1 ) + 0" to_byte="(x - 0) / 1" format="0.00" />
             <table name="Value" type="X Axis" storagetype="float" endian="big">
                 <scaling expression="x" to_byte="x" />
@@ -4647,6 +4647,9 @@
         <table name="Maximum Throttle Angle" storageaddress="0x073F6C" />
         <table name="Auxillary Port Valve Open Threshold" storageaddress="0x078CC0" />
         <table name="Variable Dynamic Effect Intake Open Threshold" storageaddress="0x07A5A4" />
+		<table name="Variable Dynamic Effect Intake Open Threshold Hysteresis" storageaddress="0x07A5A8" />
+		<table name="Variable Fresh Air Duct Open Threshold" storageaddress="0x07A5AC" />
+		<table name="Variable Fresh Air Duct Open Threshold Hysteresis" storageaddress="0x07A5B0" />
         <table name="Closed Loop Fuelling Threshold (Engine Speed)" storageaddress="0x071BF8" />
         <table name="Closed Loop Fuelling Threshold (Temperature A)" storageaddress="0x071BD8" />
         <table name="Closed Loop Fuelling Threshold (Temperature B)" storageaddress="0x071BE0" />
